@@ -1,0 +1,14 @@
+{
+  "name": "painel-fns-atualizar",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Atualizador dos dados do painel FNS/APS (extração Playwright + validação + gravação)",
+  "scripts": {
+    "test": "node --test tests/",
+    "atualizar": "node atualizar.mjs"
+  },
+  "dependencies": {
+    "playwright": "1.64.1"
+  }
+}

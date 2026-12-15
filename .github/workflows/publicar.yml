@@ -1,0 +1,131 @@
+name: Publicar painel FNS
+
+# Publica o site estático no GitHub Pages e, diariamente, tenta atualizar os
+# dados das fontes oficiais antes de publicar. Repositório público:
+# Brenodud/painel-fns-uniao -> https://brenodud.github.io/painel-fns-uniao/
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    # 10:00 UTC = 07:00 em America/Sao_Paulo (UTC-3).
+    - cron: "0 10 * * *"
+  workflow_dispatch:
+    inputs:
+      atualizar:
+        description: "Extrair os dados das fontes oficiais antes de publicar"
+        type: boolean
+        default: true
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  atualizar:
+    name: Atualizar dados
+    if: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.atualizar) }}
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: tools/atualizar/package-lock.json
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências do atualizador
+        working-directory: tools/atualizar
+        run: npm ci
+
+      - name: Testes do atualizador
+        working-directory: tools/atualizar
+        run: npm test
+
+      - name: Instalar Chromium
+        working-directory: tools/atualizar
+        run: npx playwright install --with-deps chromium
+
+      - name: Extrair e atualizar dados
+        run: node tools/atualizar/atualizar.mjs
+
+      - name: Gates de qualidade
+        run: |
+          python3 scripts/gerar_dados.py --check
+          node --check app.js
+          node --test tests/painel.test.cjs
+          node --test tools/atualizar/tests/
+
+      - name: Commit e push se houver mudanças
+        run: |
+          if [ -z "$(git status --porcelain -- data dados.js scripts/gerar_dados.py tests/painel.test.cjs app.js progress.md)" ]; then
+            echo "sem mudanças para commitar"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data dados.js scripts/gerar_dados.py tests/painel.test.cjs app.js progress.md
+          data_brt=$(TZ=America/Sao_Paulo date +%d/%m/%Y)
+          git commit -m "dados: atualização automática ${data_brt}"
+          git push origin HEAD:main
+
+  publicar:
+    name: Publicar no GitHub Pages
+    needs: atualizar
+    if: ${{ always() && (needs.atualizar.result == 'success' || needs.atualizar.result == 'skipped') }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Checkout da main atualizada
+        uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - name: Node 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Gates finais
+        run: |
+          python3 scripts/gerar_dados.py --check
+          node --check app.js
+          node --test tests/painel.test.cjs
+
+      - name: Montar dist
+        run: |
+          mkdir -p dist
+          cp index.html app.js styles.css dados.js dist/
+          cp -R data dist/
+
+      - name: Configurar Pages
+        uses: actions/configure-pages@v5
+
+      - name: Empacotar site
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+      - name: Publicar
+        id: deployment
+        uses: actions/deploy-pages@v4

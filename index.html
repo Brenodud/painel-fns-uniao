@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Painel de Repasses FNS — União dos Palmares/AL</title>
+    <meta
+      name="description"
+      content="Painel estático e offline dos repasses do Fundo Nacional de Saúde para União dos Palmares/AL, exercício 2026."
+    />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="data:," />
+  </head>
+  <body>
+    <header class="cabecalho">
+      <div class="moldura cabecalho-interno">
+        <div class="marca">
+          <span class="selo" aria-hidden="true">FNS</span>
+          <div class="marca-texto">
+            <p class="orgao">
+              Secretaria Municipal de Saúde · Painel de monitor financeiro
+            </p>
+            <h1>Painel da Saúde</h1>
+            <p class="subtitulo" id="subtitulo-recorte">Carregando recorte…</p>
+          </div>
+        </div>
+        <dl class="carimbo">
+          <div>
+            <dt>Origem</dt>
+            <dd id="carimbo-fonte">data/repasses.csv</dd>
+          </div>
+          <div>
+            <dt>Unidade</dt>
+            <dd id="carimbo-unidade">centavos inteiros</dd>
+          </div>
+          <div>
+            <dt>Estado</dt>
+            <dd id="carimbo-estado">offline</dd>
+          </div>
+        </dl>
+      </div>
+    </header>
+
+    <nav class="abas moldura" role="tablist" aria-label="Fontes de dados">
+      <button
+        type="button"
+        class="aba ativa"
+        role="tab"
+        id="aba-fns"
+        aria-controls="painel-fns"
+        aria-selected="true"
+      >
+        FNS · Fundo a Fundo
+      </button>
+      <button
+        type="button"
+        class="aba"
+        role="tab"
+        id="aba-aps"
+        aria-controls="painel-aps"
+        aria-selected="false"
+        tabindex="-1"
+      >
+        Gestão · Pagamentos da APS
+      </button>
+    </nav>
+
+    <main class="moldura">
+      <section
+        id="painel-fns"
+        role="tabpanel"
+        aria-labelledby="aba-fns"
+        tabindex="0"
+      >
+        <h2 class="secao-titulo">Totais do recorte</h2>
+
+        <div class="kpis" id="kpis">
+          <article class="kpi">
+            <h3>Valor líquido</h3>
+            <p class="kpi-destaque" id="kpi-liquido">—</p>
+            <p class="kpi-nota" id="kpi-liquido-nota">
+              soma dos repasses líquidos
+            </p>
+          </article>
+          <article class="kpi">
+            <h3>Valor bruto</h3>
+            <p class="kpi-valor" id="kpi-bruto">—</p>
+            <p class="kpi-nota" id="kpi-bruto-nota">antes das deduções</p>
+          </article>
+          <article class="kpi">
+            <h3>Descontos</h3>
+            <p class="kpi-valor" id="kpi-desconto">—</p>
+            <p class="kpi-nota" id="kpi-desconto-nota">
+              deduções aplicadas na fonte
+            </p>
+          </article>
+          <article class="kpi">
+            <h3>Ações</h3>
+            <p class="kpi-valor" id="kpi-acoes">—</p>
+            <p class="kpi-nota" id="kpi-acoes-nota">linhas no recorte</p>
+          </article>
+        </div>
+
+        <section class="filtros" aria-labelledby="titulo-filtros">
+          <h2 id="titulo-filtros" class="secao-titulo">Bloco, grupo e busca</h2>
+          <div class="filtros-grade">
+            <label class="campo" for="filtro-bloco">
+              <span>Bloco</span>
+              <select id="filtro-bloco">
+                <option value="">Todos os blocos</option>
+              </select>
+            </label>
+            <label class="campo" for="filtro-grupo">
+              <span>Grupo</span>
+              <select id="filtro-grupo" disabled>
+                <option value="">Todos os grupos</option>
+              </select>
+            </label>
+            <label class="campo campo-busca" for="busca">
+              <span>Busca</span>
+              <input
+                type="search"
+                id="busca"
+                autocomplete="off"
+                placeholder="Ação, detalhamento, grupo ou bloco"
+              />
+            </label>
+            <div class="acoes-botao">
+              <button type="button" class="botao" id="limpar">
+                Limpar filtros
+              </button>
+              <button type="button" class="botao botao-destaque" id="baixar">
+                Baixar CSV
+              </button>
+            </div>
+          </div>
+          <p class="resumo" id="resumo" role="status" aria-live="polite">—</p>
+        </section>
+
+        <section aria-labelledby="titulo-tabela">
+          <h2 id="titulo-tabela" class="secao-titulo">
+            Detalhamento por bloco e grupo
+          </h2>
+          <div class="envoltorio-tabela">
+            <table class="tabela" id="tabela">
+              <caption class="oculto">
+                Repasses do FNS por bloco, grupo e ação, com subtotais.
+              </caption>
+              <thead>
+                <tr>
+                  <th scope="col">Ação</th>
+                  <th scope="col">Detalhamento</th>
+                  <th scope="col" class="num">Bruto (R$)</th>
+                  <th scope="col" class="num">Desconto (R$)</th>
+                  <th scope="col" class="num">Líquido (R$)</th>
+                </tr>
+              </thead>
+              <tbody id="corpo-tabela"></tbody>
+              <tfoot id="rodape-tabela"></tfoot>
+            </table>
+          </div>
+          <p class="aviso" id="aviso-fns"></p>
+        </section>
+      </section>
+
+      <section
+        id="painel-aps"
+        role="tabpanel"
+        aria-labelledby="aba-aps"
+        tabindex="0"
+        hidden
+      >
+        <h2 class="secao-titulo">Pagamentos da Atenção Primária</h2>
+        <div id="conteudo-aps"></div>
+      </section>
+    </main>
+
+    <footer class="rodape">
+      <div class="moldura rodape-interno">
+        <div>
+          <h2 class="rodape-titulo">Fontes e limites</h2>
+          <ul class="rodape-lista" id="rodape-lista"></ul>
+        </div>
+        <div>
+          <h2 class="rodape-titulo">Como gerar</h2>
+          <ul class="rodape-lista">
+            <li>
+              <code>python3 scripts/gerar_dados.py</code> regenera
+              <code>dados.js</code>.
+            </li>
+            <li>
+              <code>python3 scripts/gerar_dados.py --check</code> compara a
+              saída com o arquivo gravado.
+            </li>
+            <li>
+              <code>node --check app.js</code> valida a sintaxe da interface.
+            </li>
+            <li>
+              <code>node --test tests/painel.test.cjs</code> executa os testes.
+            </li>
+          </ul>
+        </div>
+      </div>
+      <p class="rodape-assinatura">
+        Painel estático e offline · sem dependências externas · somente dados
+        públicos.
+      </p>
+    </footer>
+
+    <script src="dados.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
