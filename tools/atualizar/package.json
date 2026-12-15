@@ -5,7 +5,7 @@
   "type": "module",
   "description": "Atualizador dos dados do painel FNS/APS (extração Playwright + validação + gravação)",
   "scripts": {
-    "test": "node --test tests/",
+    "test": "node --test tests/*.test.mjs",
     "atualizar": "node atualizar.mjs"
   },
   "dependencies": {

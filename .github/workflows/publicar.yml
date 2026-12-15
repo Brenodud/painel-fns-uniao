@@ -67,7 +67,7 @@ jobs:
           python3 scripts/gerar_dados.py --check
           node --check app.js
           node --test tests/painel.test.cjs
-          node --test tools/atualizar/tests/
+          node --test tools/atualizar/tests/*.test.mjs
 
       - name: Commit e push se houver mudanças
         run: |
