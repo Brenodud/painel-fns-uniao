@@ -18,4 +18,5 @@
 - Atualizador Node em `tools/atualizar/` (Playwright 1.64.1): extração das duas fontes, validações de recorte/valores, diff normalizado, gravação atômica, trava de 60%, `--dry-run` e `--forcar`; 18 testes puros em `node --test`.
 - Workflow `.github/workflows/publicar.yml` com cron diário 07:00 BRT, gates, commit condicional e deploy no GitHub Pages (`dist/` mínimo).
 - Dry-run real contra as fontes oficiais: `sem alterações`, com os CSVs e `dados.js` de 15/12/2026 preservados.
-- Pendente do coordenador: criar/commitar o repositório público `Brenodud/painel-fns-uniao` e disparar a primeira publicação.
+- Publicado em 15/12/2026 no repositório público `Brenodud/painel-fns-uniao`, GitHub Pages em https://brenodud.github.io/painel-fns-uniao/. Run manual do workflow com `atualizar=true` passou no Actions (extração real das fontes, "sem alterações", gates verdes) e o site no ar renderiza R$ 67.490.341,51 (FNS) e R$ 13.054.826,27 (APS, 11 parcelas).
+- Corrigido no Actions: `node --test <pasta>` não funciona no Node 22; scripts passaram a usar `tests/*.test.mjs`.

@@ -2,13 +2,14 @@
 
 ## Objetivo
 
-Entregar site para 2026 com FNS e e-Gestor APS separados, sem publicar ainda.
+Entregar site estático publicado no GitHub Pages com FNS e e-Gestor APS separados e atualização automática diária.
 
 ## Próximo passo
 
-Publicação do repositório `Brenodud/painel-fns-uniao` pelo coordenador (push da
-`main`). A partir do primeiro push, o workflow `publicar.yml` cuida do GitHub
-Pages e do cron diário de atualização.
+Publicado em https://brenodud.github.io/painel-fns-uniao/ (repo público
+`Brenodud/painel-fns-uniao`). Cron diário 07:00 BRT ativo em
+`.github/workflows/publicar.yml`; ajustar horário se necessário após o usuário
+confirmar o calendário de liberação das verbas.
 
 ### Phase 1: Recorte e fontes
 
@@ -37,8 +38,8 @@ Pages e do cron diário de atualização.
 
 ### Phase 6: Deploy estático e atualização automática
 
-- **Status:** pendente de publicação pelo coordenador
+- **Status:** complete
 - `data/extracao.txt` como fonte da data; `dados.js` expõe `extracao`; interface deriva datas e número de parcelas dos dados.
 - Atualizador Node em `tools/atualizar/` (Playwright fixado, validações, diff normalizado, gravação atômica, trava de 60%, `--dry-run` e `--forcar`).
 - Workflow `.github/workflows/publicar.yml`: cron diário 07:00 BRT, gates, commit condicional, Pages com `dist/` mínimo.
-- Dry-run real contra as fontes: `sem alterações`; nenhum arquivo do site alterado. Falta apenas criar o repositório público, commitar e publicar.
+- Publicado em 15/12/2026 em https://brenodud.github.io/painel-fns-uniao/. Run manual com atualização real no Actions passou (extração FNS/APS, `sem alterações`, sem commit do bot) e o site no ar renderiza os totais atuais.
