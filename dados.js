@@ -6,7 +6,7 @@ globalThis.PAINEL_DADOS = {
   "fonte": "data/repasses.csv",
   "moeda": "BRL",
   "unidade": "centavos inteiros",
-  "extracao": "2026-12-15",
+  "extracao": "2026-12-17",
   "recorte": {
     "ano": 2026,
     "uf": "AL",
@@ -16,9 +16,9 @@ globalThis.PAINEL_DADOS = {
   },
   "totais": {
     "acoes": 21,
-    "bruto_centavos": 6755315393,
+    "bruto_centavos": 6755615393,
     "desconto_centavos": 6281242,
-    "liquido_centavos": 6749034151
+    "liquido_centavos": 6749334151
   },
   "registros": [
     {
@@ -182,9 +182,9 @@ globalThis.PAINEL_DADOS = {
       "grupo": "ATENÇÃO PRIMÁRIA",
       "acao": "PISO DE ATENÇÃO PRIMÁRIA À SAÚDE",
       "acao_detalhada": "INCENTIVO FINANCEIRO DA APS - EQUIPES DE SAÚDE DA FAMÍLIA/ESF E EQUIPES DE ATENÇÃO PRIMÁRIA/EAP",
-      "bruto_centavos": 559086250,
+      "bruto_centavos": 559386250,
       "desconto_centavos": 0,
-      "liquido_centavos": 559086250
+      "liquido_centavos": 559386250
     },
     {
       "ano": 2026,
