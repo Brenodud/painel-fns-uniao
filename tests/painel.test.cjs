@@ -23,9 +23,9 @@ const H = globalThis.PAINEL_HELPERS;
 
 const ESPERADO = {
   acoes: 21,
-  bruto: 6_755_615_393,
+  bruto: 7_005_615_393,
   desconto: 6_281_242,
-  liquido: 6_749_334_151,
+  liquido: 6_999_334_151,
 };
 
 /** Converte "67.490.341,51" de volta para centavos inteiros. */

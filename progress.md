@@ -21,3 +21,4 @@
 - Publicado em 15/12/2026 no repositório público `Brenodud/painel-fns-uniao`, GitHub Pages em https://brenodud.github.io/painel-fns-uniao/. Run manual do workflow com `atualizar=true` passou no Actions (extração real das fontes, "sem alterações", gates verdes) e o site no ar renderiza R$ 67.490.341,51 (FNS) e R$ 13.054.826,27 (APS, 11 parcelas).
 - Corrigido no Actions: `node --test <pasta>` não funciona no Node 22; scripts passaram a usar `tests/*.test.mjs`.
 - Atualização automática (2026-12-17): FNS líquido R$ 67.493.341,51; APS 11 parcelas, R$ 13.054.826,27.
+- Atualização automática (2026-12-19): FNS líquido R$ 69.993.341,51; APS 11 parcelas, R$ 13.054.826,27.

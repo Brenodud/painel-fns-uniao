@@ -6,7 +6,7 @@ globalThis.PAINEL_DADOS = {
   "fonte": "data/repasses.csv",
   "moeda": "BRL",
   "unidade": "centavos inteiros",
-  "extracao": "2026-12-17",
+  "extracao": "2026-12-19",
   "recorte": {
     "ano": 2026,
     "uf": "AL",
@@ -16,9 +16,9 @@ globalThis.PAINEL_DADOS = {
   },
   "totais": {
     "acoes": 21,
-    "bruto_centavos": 6755615393,
+    "bruto_centavos": 7005615393,
     "desconto_centavos": 6281242,
-    "liquido_centavos": 6749334151
+    "liquido_centavos": 6999334151
   },
   "registros": [
     {
@@ -152,9 +152,9 @@ globalThis.PAINEL_DADOS = {
       "grupo": "ATENÇÃO PRIMÁRIA",
       "acao": "PISO DE ATENÇÃO PRIMÁRIA À SAÚDE",
       "acao_detalhada": "PISO DE ATENCAO PRIMARIA A SAUDE - DESPESAS DIVERSAS",
-      "bruto_centavos": 600000000,
+      "bruto_centavos": 850000000,
       "desconto_centavos": 0,
-      "liquido_centavos": 600000000
+      "liquido_centavos": 850000000
     },
     {
       "ano": 2026,
