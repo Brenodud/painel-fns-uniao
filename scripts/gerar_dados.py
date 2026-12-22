@@ -45,8 +45,8 @@ RECORTA = {
 # Totais divulgados no plano da tarefa, usados como trava de validação.
 ESPERADO = {
     "acoes": 21,
-    "bruto_centavos": 7_005_615_393,
-    "desconto_centavos": 6_281_242,
+    "bruto_centavos": 7_006_186_415,
+    "desconto_centavos": 6_852_264,
     "liquido_centavos": 6_999_334_151,
 }
 

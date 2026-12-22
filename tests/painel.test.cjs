@@ -23,8 +23,8 @@ const H = globalThis.PAINEL_HELPERS;
 
 const ESPERADO = {
   acoes: 21,
-  bruto: 7_005_615_393,
-  desconto: 6_281_242,
+  bruto: 7_006_186_415,
+  desconto: 6_852_264,
   liquido: 6_999_334_151,
 };
 

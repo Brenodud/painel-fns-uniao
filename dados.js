@@ -6,7 +6,7 @@ globalThis.PAINEL_DADOS = {
   "fonte": "data/repasses.csv",
   "moeda": "BRL",
   "unidade": "centavos inteiros",
-  "extracao": "2026-12-19",
+  "extracao": "2026-12-22",
   "recorte": {
     "ano": 2026,
     "uf": "AL",
@@ -16,8 +16,8 @@ globalThis.PAINEL_DADOS = {
   },
   "totais": {
     "acoes": 21,
-    "bruto_centavos": 7005615393,
-    "desconto_centavos": 6281242,
+    "bruto_centavos": 7006186415,
+    "desconto_centavos": 6852264,
     "liquido_centavos": 6999334151
   },
   "registros": [
@@ -92,8 +92,8 @@ globalThis.PAINEL_DADOS = {
       "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
       "acao": "ATENÇÃO À SAÚDE DA POPULAÇÃO PARA PROCEDIMENTOS NO MAC",
       "acao_detalhada": "ATENÇÃO À SAÚDE DA POPULAÇÃO PARA PROCEDIMENTOS NO MAC",
-      "bruto_centavos": 647195056,
-      "desconto_centavos": 6281242,
+      "bruto_centavos": 647766078,
+      "desconto_centavos": 6852264,
       "liquido_centavos": 640913814
     },
     {
