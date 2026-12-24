@@ -23,3 +23,4 @@
 - Atualização automática (2026-12-17): FNS líquido R$ 67.493.341,51; APS 11 parcelas, R$ 13.054.826,27.
 - Atualização automática (2026-12-19): FNS líquido R$ 69.993.341,51; APS 11 parcelas, R$ 13.054.826,27.
 - Atualização automática (2026-12-22): FNS líquido R$ 69.993.341,51; APS 11 parcelas, R$ 13.054.826,27.
+- Atualização automática (2026-12-24): FNS líquido R$ 70.037.982,51; APS 11 parcelas, R$ 13.054.826,27.

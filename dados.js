@@ -6,7 +6,7 @@ globalThis.PAINEL_DADOS = {
   "fonte": "data/repasses.csv",
   "moeda": "BRL",
   "unidade": "centavos inteiros",
-  "extracao": "2026-12-22",
+  "extracao": "2026-12-24",
   "recorte": {
     "ano": 2026,
     "uf": "AL",
@@ -16,9 +16,9 @@ globalThis.PAINEL_DADOS = {
   },
   "totais": {
     "acoes": 21,
-    "bruto_centavos": 7006186415,
+    "bruto_centavos": 7010650515,
     "desconto_centavos": 6852264,
-    "liquido_centavos": 6999334151
+    "liquido_centavos": 7003798251
   },
   "registros": [
     {
@@ -62,9 +62,9 @@ globalThis.PAINEL_DADOS = {
       "grupo": "ASSISTÊNCIA FARMACÊUTICA",
       "acao": "PROMOÇÃO DA ASSISTÊNCIA FARMACÊUTICA E INSUMOS ESTRATÉGICOS NA ATENÇÃO PRIMÁRIA EM SAÚDE",
       "acao_detalhada": "CBAF - RECURSOS FINANCEIROS A TRANSFERIR PARA AQUISICAO PELAS SECRETARIAS DE SAUDE DOS ESTADOS, MUNICIPIOS E DO DISTRITO FEDERAL",
-      "bruto_centavos": 49105100,
+      "bruto_centavos": 53569200,
       "desconto_centavos": 0,
-      "liquido_centavos": 49105100
+      "liquido_centavos": 53569200
     },
     {
       "ano": 2026,
