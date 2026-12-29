@@ -45,9 +45,9 @@ RECORTA = {
 # Totais divulgados no plano da tarefa, usados como trava de validação.
 ESPERADO = {
     "acoes": 21,
-    "bruto_centavos": 7_010_650_515,
+    "bruto_centavos": 7_182_166_734,
     "desconto_centavos": 6_852_264,
-    "liquido_centavos": 7_003_798_251,
+    "liquido_centavos": 7_175_314_470,
 }
 
 # Motivo exibido na aba APS quando não há coleta comprovada em

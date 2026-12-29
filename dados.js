@@ -6,7 +6,7 @@ globalThis.PAINEL_DADOS = {
   "fonte": "data/repasses.csv",
   "moeda": "BRL",
   "unidade": "centavos inteiros",
-  "extracao": "2026-12-24",
+  "extracao": "2026-12-29",
   "recorte": {
     "ano": 2026,
     "uf": "AL",
@@ -16,9 +16,9 @@ globalThis.PAINEL_DADOS = {
   },
   "totais": {
     "acoes": 21,
-    "bruto_centavos": 7010650515,
+    "bruto_centavos": 7182166734,
     "desconto_centavos": 6852264,
-    "liquido_centavos": 7003798251
+    "liquido_centavos": 7175314470
   },
   "registros": [
     {
@@ -107,9 +107,9 @@ globalThis.PAINEL_DADOS = {
       "grupo": "ATENÇÃO DE MÉDIA E ALTA COMPLEXIDADE AMBULATORIAL E HOSPITALAR",
       "acao": "ATENÇÃO À SAÚDE DA POPULAÇÃO PARA PROCEDIMENTOS NO MAC",
       "acao_detalhada": "ATENÇÃO À SAÚDE DA POPULAÇÃO PARA PROCEDIMENTOS NO MAC",
-      "bruto_centavos": 222000000,
+      "bruto_centavos": 372000000,
       "desconto_centavos": 0,
-      "liquido_centavos": 222000000
+      "liquido_centavos": 372000000
     },
     {
       "ano": 2026,
@@ -272,9 +272,9 @@ globalThis.PAINEL_DADOS = {
       "grupo": "GESTÃO DO SUS",
       "acao": "ASSISTÊNCIA FINANCEIRA COMPLEMENTAR AOS ESTADOS, AO DISTRITO FEDERAL E AOS MUNICÍPIOS PARA O PAGAMENTO DO PISO SALARIAL DOS PROFISSIONAIS DA ENFERMAGEM",
       "acao_detalhada": "ASSISTÊNCIA FINANCEIRA COMPLEMENTAR AOS ESTADOS, DF E MUNICÍPIOS P/ O PAG DO PISO SALARIAL DOS PROFISSIONAIS DA ENFERMAGEM",
-      "bruto_centavos": 234035041,
+      "bruto_centavos": 255551260,
       "desconto_centavos": 0,
-      "liquido_centavos": 234035041
+      "liquido_centavos": 255551260
     },
     {
       "ano": 2026,
@@ -352,7 +352,8 @@ globalThis.PAINEL_DADOS = {
       "JUN/2026",
       "JUL/2026",
       "AGO/2026",
-      "SET/2026"
+      "SET/2026",
+      "OUT/2026"
     ],
     "registros": [
       {
@@ -408,11 +409,16 @@ globalThis.PAINEL_DADOS = {
       {
         "competencia": "SET/2026",
         "parcela": "11/12",
-        "incentivo_centavos": 126509400
+        "incentivo_centavos": 126609400
+      },
+      {
+        "competencia": "OUT/2026",
+        "parcela": "12/12",
+        "incentivo_centavos": 125733600
       }
     ],
     "totais": {
-      "incentivo_centavos": 1305482627
+      "incentivo_centavos": 1431316227
     },
     "natureza": "Relatório federal de direito por competência: não representa crédito efetivo nem receita própria do município e não deve ser somado aos valores do FNS."
   }
